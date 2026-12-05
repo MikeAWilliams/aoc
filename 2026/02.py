@@ -60,3 +60,15 @@ total = 19 + quant_r * 6 + quant_o * 6 + quant_g * 6 + quant_b * 6 + quant_v * 6
 print(get_data())
 print(quant_b, quant_g, quant_o, quant_r, quant_v, quant_y)
 print(total)
+
+
+# better code to count letters
+
+to_count = "roygbv"
+counter_dict = {}
+for l in to_count:
+    counter_dict[l] = 0
+
+for l in get_data():
+    counter_dict[l] += 1
+print(counter_dict)
