@@ -163,21 +163,41 @@ def get_buttons_puzzle():
 print(do_part1(get_buttons_puzzle))
 
 
-def do_part2(button_source):
+def buttons_to_operations(buttons):
+    result = []
+    for b in buttons:
+        result.append(b.to_op())
+    return result
+
+
+def press_each_button_once(init, buttons):
     results = set()
-    results.add("0")  # press no buttons
-    for i in range(30):
-        p_ops = product(button_source(), repeat=i)
-        for o in p_ops:
-            ops = []
-            for an_o in o:
-                ops.append(an_o.to_op())
-            r = do_operations("0", ops, True)
-            results.add(r)
-        sum = 0
-        for r in results:
-            sum += int(r)
-        print(i, sum)
+    for b in buttons:
+        new = b.operate(init)
+        if len(new) <= 4:
+            results.add(new)
+    return results
 
 
-do_part2(get_buttons)
+def do_part2(buttons):
+    seen = set()
+    seen.add("0")
+    not_used = set()
+    not_used.add("0")
+    while len(not_used) > 0:
+        state = not_used.pop()
+        new = press_each_button_once(state, buttons)
+        unseen = new - seen
+        not_used.update(unseen)
+        seen.update(unseen)
+
+    sum = 0
+    for s in seen:
+        sum += int(s)
+    return sum
+
+
+print("go go go")
+
+print(do_part2(buttons_to_operations(get_buttons())))
+print(do_part2(buttons_to_operations(get_buttons_puzzle())))
