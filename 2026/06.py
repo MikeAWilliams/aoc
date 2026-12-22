@@ -205,9 +205,13 @@ def solve_part_2(lines, knowns, target_id):
     conectivity = get_conectivity(lines)
     side = get_square_side(conectivity)
     grid = get_initial_grid(conectivity, side)
-    print_grid(grid, 5)
-    middle = side // 2
-    print(middle, grid[middle][middle])
+
+    # now we need to check if we have solved it
+    # if we have get coordinates of the target_id
+    # if not rotate 90 and check again
+    # do this 3 times (4 total rotations, 0, 90, 180, 270
+    # if still no solution flip allong the middle column
+    # now repeate the above
 
 
 print("ex2", solve_part_2(example_input, known_coordinates_ex, target_ex))
