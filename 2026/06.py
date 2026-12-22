@@ -3,8 +3,7 @@
 # now you have a new edge, find and delete it by the same less than 4 neighbors rule
 # evenutally you should have just one element with 4 neighbors and that is the middle
 
-
-import enum
+import math
 
 
 def get_puzzle_input():
@@ -69,6 +68,83 @@ def prune_conectivity(external, conectivity):
         conectivity.adj[e] = []
 
 
+def get_square_side(conectivity):
+    count = 0
+    for i, adj in enumerate(conectivity.adj):
+        if len(adj) > 0:
+            count += 1
+    return int(math.sqrt(count))
+
+
+def print_grid(grid, width):
+    side = len(grid)
+    for j in range(side):
+        row = ""
+        for i in range(side):
+            row += f"{grid[j][i]:{width}}"
+        print(row)
+
+
+def print_adjacency(conectivity):
+    for i, a in enumerate(conectivity.adj):
+        print(i, a)
+
+
+def find_first_corner(conectivity):
+    # find a corer, any corner. a corner has 2 neighbors
+    for i, adj in enumerate(conectivity.adj):
+        if len(adj) == 2:
+            return i
+    raise Exception("Didn't find a corner")
+
+
+def find_a_square(conectivity):
+    side = get_square_side(conectivity)
+    grid = [[0 for _ in range(side)] for _ in range(side)]
+    # print_adjacency(conectivity)
+    corner_index = find_first_corner(conectivity)
+    print("starting corner", corner_index)
+    placed = set()
+    # place the top row starting at 0,0. Then we will try to write general code for the other rows
+    # hard code the corner
+    i = 0
+    grid[0][i] = corner_index
+    placed.add(corner_index)
+    # pick the first neighbor of the corner arbitrarily
+    next = conectivity.adj[corner_index][0]
+    i += 1
+    while i < side:
+        grid[0][i] = next
+        placed.add(next)
+        next_index = -1
+        for a in conectivity.adj[next]:
+            if a in placed:
+                continue
+            if len(conectivity.adj[a]) != 4:
+                next_index = a
+                break
+        if next_index == -1:
+            raise Exception(f"failed to find next index on {next}")
+        next = next_index
+        i += 1
+    # a general row
+    j = 1
+    while j < side:
+        for i in range(side):
+            above = grid[j - 1][i]
+            goes_here = -1
+            for a in conectivity.adj[above]:
+                if a in placed:
+                    continue
+                goes_here = a
+                break
+            grid[j][i] = goes_here
+            placed.add(goes_here)
+        j += 1
+
+    print_grid(grid, 5)
+
+
 example_input = [
     "7-8",
     "6-9,8",
@@ -91,5 +167,30 @@ def solve_part_1(lines):
     return internal[0]
 
 
-print("ex", solve_part_1(example_input))
-print("pz", solve_part_1(get_puzzle_input()))
+print("ex1", solve_part_1(example_input))
+print("pz1", solve_part_1(get_puzzle_input()))
+
+known_coordinates_ex = [
+    (1, (11, 20)),
+    (2, (10, 22)),
+    (3, (12, 20)),
+]
+
+target_ex = 7
+
+known_coordinates_pz = [
+    (1, (47, 30)),
+    (2, (29, 59)),
+    (3, (56, 35)),
+]
+
+target_pz = 2026
+
+
+def solve_part_2(lines, knowns, target_id):
+    conectivity = get_conectivity(lines)
+    find_a_square(conectivity)
+
+
+print("ex2", solve_part_2(example_input, known_coordinates_ex, target_ex))
+print("ex2", solve_part_2(get_puzzle_input(), known_coordinates_pz, target_pz))
