@@ -98,10 +98,12 @@ def find_first_corner(conectivity):
     raise Exception("Didn't find a corner")
 
 
-def find_a_square(conectivity):
-    side = get_square_side(conectivity)
-    grid = [[0 for _ in range(side)] for _ in range(side)]
-    # print_adjacency(conectivity)
+def get_zero_grid(side):
+    return [[0 for _ in range(side)] for _ in range(side)]
+
+
+def get_initial_grid(conectivity, side):
+    grid = get_zero_grid(side)
     corner_index = find_first_corner(conectivity)
     print("starting corner", corner_index)
     placed = set()
@@ -143,7 +145,23 @@ def find_a_square(conectivity):
             grid[j][i] = goes_here
             placed.add(goes_here)
         j += 1
+    return grid
 
+
+def rotate_grid(grid):
+    side = len(grid)
+    new_grid = get_zero_grid(side)
+    for i in range(side):
+        for j in range(side):
+            # y = -x but I need it to be positive adding side -1 fixes
+            # x = y
+            new_grid[side - 1 - i][j] = grid[j][i]
+    return new_grid
+
+
+def find_a_square(conectivity):
+    side = get_square_side(conectivity)
+    grid = get_initial_grid(conectivity, side)
     print_grid(grid, 5)
     middle = side // 2
     print(middle, grid[middle][middle])
