@@ -138,11 +138,15 @@ def find_a_square(conectivity):
                     continue
                 goes_here = a
                 break
+            if goes_here == -1:
+                raise Exception(f"Unable to solve for row {j}, column {i}")
             grid[j][i] = goes_here
             placed.add(goes_here)
         j += 1
 
     print_grid(grid, 5)
+    middle = side // 2
+    print(middle, grid[middle][middle])
 
 
 example_input = [
