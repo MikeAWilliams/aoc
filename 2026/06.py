@@ -193,17 +193,17 @@ print("ex1", solve_part_1(example_input))
 print("pz1", solve_part_1(get_puzzle_input()))
 
 known_coordinates_ex = [
-    (1, (11, 20)),
-    (2, (10, 22)),
-    (3, (12, 20)),
+    (11, 20),
+    (10, 22),
+    (12, 20),
 ]
 
 target_ex = 7
 
 known_coordinates_pz = [
-    (1, (47, 30)),
-    (2, (29, 59)),
-    (3, (56, 35)),
+    (47, 30),
+    (29, 59),
+    (56, 35),
 ]
 
 target_pz = 2026
