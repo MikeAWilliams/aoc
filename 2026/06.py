@@ -159,14 +159,6 @@ def rotate_grid(grid):
     return new_grid
 
 
-def find_a_square(conectivity):
-    side = get_square_side(conectivity)
-    grid = get_initial_grid(conectivity, side)
-    print_grid(grid, 5)
-    middle = side // 2
-    print(middle, grid[middle][middle])
-
-
 example_input = [
     "7-8",
     "6-9,8",
@@ -211,7 +203,11 @@ target_pz = 2026
 
 def solve_part_2(lines, knowns, target_id):
     conectivity = get_conectivity(lines)
-    find_a_square(conectivity)
+    side = get_square_side(conectivity)
+    grid = get_initial_grid(conectivity, side)
+    print_grid(grid, 5)
+    middle = side // 2
+    print(middle, grid[middle][middle])
 
 
 print("ex2", solve_part_2(example_input, known_coordinates_ex, target_ex))
