@@ -90,24 +90,67 @@ class Between:
         return self.coord
 
 
-my_map = {}
+def run_test_operations():
+    my_map = {}
 
-a = At("silly", (1, 2))
-my_map[a.name] = a
+    a = At("silly", (1, 2))
+    my_map[a.name] = a
 
-f = From("to and from", (-1, -1), "silly")
-my_map[f.name] = f
-print(f.get_dependents())
-print(f.can_get())
-print(f.set_coord(my_map))
-print(f.can_get())
-print(f.get_coord())
+    f = From("to and from", (-1, -1), "silly")
+    my_map[f.name] = f
+    print(f.get_dependents())
+    print(f.can_get())
+    print(f.set_coord(my_map))
+    print(f.can_get())
+    print(f.get_coord())
 
-print("\ndoing b\n")
+    print("\ndoing b\n")
 
-b = Between("between", "to and from", "silly")
-print(b.get_dependents())
-print(b.can_get())
-print(b.set_coord(my_map))
-print(b.can_get())
-print(b.get_coord())
+    b = Between("between", "to and from", "silly")
+    print(b.get_dependents())
+    print(b.can_get())
+    print(b.set_coord(my_map))
+    print(b.can_get())
+    print(b.get_coord())
+
+
+example_input = [
+    "A is at 10606,13707",
+    "B is +17,-161 from A",
+    "C is -91,+60 from D",
+    "E is at 10379,13888",
+    "G is +0,-0 from H",
+    "SHOVEL is between F and C",
+    "F is at 9960,13817",
+    "D is between E and B",
+]
+
+
+def get_map(string_list):
+    result = {}
+    for s in string_list:
+        elements = s.split(" ")
+        name = elements[0]
+        e2 = elements[2]
+        if e2 == "at":
+            coord_str = elements[3]
+            coord_list = coord_str.split(",")
+            a = At(name, (int(coord_list[0]), int(coord_list[1])))
+            result[name] = a
+        elif e2 == "between":
+            if elements[4] != "and":
+                raise Exception("They are messing with us")
+            b = Between(name, elements[3], elements[5])
+            result[name] = b
+        else:
+            if elements[3] != "from":
+                raise Exception("They are fing with us")
+            coord_str = e2
+            coord_list = coord_str.split(",")
+            f = From(name, (int(coord_list[0]), int(coord_list[1])), elements[4])
+            result[name] = f
+    return result
+
+
+my_map = get_map(example_input)
+print(my_map)
