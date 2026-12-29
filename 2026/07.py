@@ -152,5 +152,34 @@ def get_map(string_list):
     return result
 
 
-my_map = get_map(example_input)
-print(my_map)
+def find_by_dfs_recursive(node_map, to_find):
+    if not to_find in node_map:
+        raise Exception(f"{to_find} not in node_map")
+    target_node = node_map[to_find]
+    if target_node.can_get():
+        return
+    dep = target_node.get_dependents()
+    for d in dep:
+        find_by_dfs_recursive(node_map, d)
+    target_node.set_coord(node_map)
+
+
+def get_puzzle_input():
+    with open("input7.txt", "r") as f:
+        return f.read().splitlines()
+
+
+example_map = get_map(example_input)
+find_by_dfs_recursive(example_map, "SHOVEL")
+print("wow I got here")
+s = example_map["SHOVEL"]
+print(s.can_get())
+print(s.get_coord())
+
+print("\n starting puzzle\n")
+puzzle_map = get_map(get_puzzle_input())
+find_by_dfs_recursive(puzzle_map, "SHOVEL")
+print("wow I got here")
+s = puzzle_map["SHOVEL"]
+print(s.can_get())
+print(s.get_coord())
