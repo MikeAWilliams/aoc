@@ -153,6 +153,7 @@ def get_map(string_list):
 
 
 def find_by_dfs_recursive(node_map, to_find):
+    print(f"looking for {to_find}")
     if not to_find in node_map:
         raise Exception(f"{to_find} not in node_map")
     target_node = node_map[to_find]
@@ -176,10 +177,19 @@ s = example_map["SHOVEL"]
 print(s.can_get())
 print(s.get_coord())
 
-print("\n starting puzzle\n")
-puzzle_map = get_map(get_puzzle_input())
+print("\n starting puzzle1\n")
+puzzle_lines = get_puzzle_input()
+puzzle_map = get_map(puzzle_lines)
 find_by_dfs_recursive(puzzle_map, "SHOVEL")
 print("wow I got here")
 s = puzzle_map["SHOVEL"]
 print(s.can_get())
 print(s.get_coord())
+
+print("\n starting puzzle 2\n")
+puzzle_map2 = get_map(puzzle_lines)
+find_by_dfs_recursive(puzzle_map2, "X")
+print("wow I got here for part 2")
+x = puzzle_map2["X"]
+print(x.can_get())
+print(x.get_coord())
