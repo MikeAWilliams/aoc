@@ -1,3 +1,6 @@
+from statistics import multimode
+
+
 class At:
     def __init__(self, name, cord):
         self.name = name
@@ -153,7 +156,6 @@ def get_map(string_list):
 
 
 def find_by_dfs_recursive(node_map, to_find):
-    print(f"looking for {to_find}")
     if not to_find in node_map:
         raise Exception(f"{to_find} not in node_map")
     target_node = node_map[to_find]
@@ -186,10 +188,34 @@ s = puzzle_map["SHOVEL"]
 print(s.can_get())
 print(s.get_coord())
 
+
+def get_nodes_defined_more_than_once(lines):
+    seen = {}
+    multiples = {}
+    for l in lines:
+        elements = l.split(" ")
+        if elements[0] in seen:
+            if elements[0] in multiples:
+                multiples[elements[0]].append(l)
+            else:
+                ans = []
+                ans.append(seen[elements[0]])
+                ans.append(l)
+                multiples[elements[0]] = ans
+        seen[elements[0]] = l
+    return multiples
+
+
 print("\n starting puzzle 2\n")
-puzzle_map2 = get_map(puzzle_lines)
-find_by_dfs_recursive(puzzle_map2, "X")
-print("wow I got here for part 2")
-x = puzzle_map2["X"]
-print(x.can_get())
-print(x.get_coord())
+
+multiples = get_nodes_defined_more_than_once(puzzle_lines)
+max_len = 0
+has_hmvf = []
+for name, lines in multiples.items():
+    max_len = max(max_len, len(lines))
+    print(name, lines)
+    for l in lines:
+        if "HMVF" in l:
+            has_hmvf = lines
+print(max_len)
+print(has_hmvf)
